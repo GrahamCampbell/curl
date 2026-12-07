@@ -3915,12 +3915,12 @@ static CURLcode http_handle_send_error(struct Curl_easy *data)
         if((k->httpcode == 417) && http_exp100_is_selected(data)) {
           /* 417 Expectation Failed - try again without the
              Expect header */
+          streamclose(conn);
           if(!k->writebytecount && http_exp100_is_waiting(data)) {
             infof(data, "Got HTTP failure 417 while waiting for a 100");
           }
           else {
             infof(data, "Got HTTP failure 417 while sending data");
-            streamclose(conn);
             result = http_perhapsrewind(data, conn);
             if(result)
               return result;

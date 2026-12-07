@@ -5,6 +5,7 @@
 HTTP
 HTTP PUT
 Expect: 100-continue
+DELAY
 </keywords>
 </info>
 <reply>
@@ -37,8 +38,11 @@ Content-Length: 10
 
 blablabla
 </datacheck>
+# the delay lets curl start waiting for the 100 before the 417 is complete
 <servercmd>
 no-expect
+writedelay: 10
+connection-monitor
 </servercmd>
 </reply>
 
@@ -70,6 +74,7 @@ Accept: */*
 Content-Length: 1053701
 Expect: 100-continue
 
+[DISCONNECT]
 PUT /we/want/%TESTNUMBER HTTP/1.1
 Host: %HOSTIP:%HTTPPORT
 User-Agent: curl/%VERSION
@@ -77,6 +82,7 @@ Accept: */*
 Content-Length: 1053701
 
 %repeat[1053700 x x]%
+[DISCONNECT]
 </protocol>
 </verify>
 </testcase>
